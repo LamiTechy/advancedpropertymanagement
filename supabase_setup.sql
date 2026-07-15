@@ -1,7 +1,7 @@
 -- Run this in your Supabase SQL Editor
 -- Dashboard → SQL Editor → New Query → paste & run
 
-CREATE TABLE mosca_applications (
+CREATE TABLE coldwell_applications (
   id               BIGSERIAL PRIMARY KEY,
   first_name       TEXT,
   last_name        TEXT,
@@ -25,13 +25,13 @@ CREATE TABLE mosca_applications (
 );
 
 -- Allow anyone to INSERT (submit the form)
-ALTER TABLE mosca_applications ENABLE ROW LEVEL SECURITY;
+ALTER TABLE coldwell_applications ENABLE ROW LEVEL SECURITY;
 
 CREATE POLICY "Anyone can submit"
-  ON mosca_applications FOR INSERT
+  ON coldwell_applications FOR INSERT
   WITH CHECK (true);
 
 -- Allow reads only via your anon key (admin uses same key in a private page)
 CREATE POLICY "Anon can read"
-  ON mosca_applications FOR SELECT
+  ON coldwell_applications FOR SELECT
   USING (true);
